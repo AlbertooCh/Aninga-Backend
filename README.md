@@ -1,7 +1,3 @@
-¡Perfecto! Vamos a dejar ese README.md del backend niquelado. Como mentor, te digo que un buen README no es solo "postureo" para el portfolio; es tu mapa de carreteras. Cuando lleves dos semanas pegándote con la seguridad y no te acuerdes de por qué decidimos separar las tablas o cómo se lanzaba el proyecto, el README te salvará la vida.
-
-Aquí tienes la estructura exacta que yo pondría para el repositorio HermoTracker-Backend. Cópialo y pégalo en tu archivo README.md de la raíz:
-
 HermoTracker - Backend (API)
 Este es el núcleo de HermoTracker, una plataforma de gestión de listas de anime y manga. Se ha diseñado siguiendo una arquitectura de tres capas para garantizar la escalabilidad, el mantenimiento y una separación clara de responsabilidades.
 
