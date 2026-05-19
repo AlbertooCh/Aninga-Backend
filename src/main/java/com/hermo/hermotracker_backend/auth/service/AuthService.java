@@ -1,7 +1,9 @@
 package com.hermo.hermotracker_backend.auth.service;
 
+import com.hermo.hermotracker_backend.auth.dto.AuthResponseDTO;
 import com.hermo.hermotracker_backend.auth.dto.LoginRequestDTO;
 import com.hermo.hermotracker_backend.auth.dto.RegisterRequestDTO;
+import com.hermo.hermotracker_backend.auth.jwt.JwtService;
 import com.hermo.hermotracker_backend.common.exceptions.InvalidCredentialsException;
 import com.hermo.hermotracker_backend.common.exceptions.UserAlreadyExistException;
 import com.hermo.hermotracker_backend.user.dto.UserResponseDTO;
@@ -19,8 +21,15 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
+    private final JwtService jwtService;
 
-    public UserResponseDTO register(RegisterRequestDTO registerRequestDTO) {
+    private AuthResponseDTO buildAuthResponseDTO(User user) {
+        String token = jwtService.generateAccessToken(user);
+        UserResponseDTO userResponseDTO = userMapper.toResponseDTO(user);
+        return new AuthResponseDTO(token, "Bearer", userResponseDTO);
+    }
+
+    public AuthResponseDTO register(RegisterRequestDTO registerRequestDTO) {
 
         if (userRepository.findByUsername(registerRequestDTO.getUsername()).isPresent()) {
             throw new UserAlreadyExistException("Username already exists");
@@ -36,11 +45,10 @@ public class AuthService {
         user.setPassword(passwordEncoder.encode(registerRequestDTO.getPassword()));
 
         User savedUser = userRepository.save(user);
-
-        return userMapper.toResponseDTO(savedUser);
+        return buildAuthResponseDTO(user);
     }
 
-    public UserResponseDTO login(LoginRequestDTO loginRequestDTO) {
+    public AuthResponseDTO login(LoginRequestDTO loginRequestDTO) {
 
         User user = userRepository.findByUsername(loginRequestDTO.getUsername())
                 .orElseThrow(() -> new InvalidCredentialsException("Invalid username or password"));
@@ -48,7 +56,6 @@ public class AuthService {
         if (!passwordEncoder.matches(loginRequestDTO.getPassword(), user.getPassword())) {
             throw new InvalidCredentialsException("Invalid username or password");
         }
-
-        return userMapper.toResponseDTO(user);
+        return buildAuthResponseDTO(user);
     }
 }
