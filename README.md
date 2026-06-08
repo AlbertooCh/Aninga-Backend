@@ -1,81 +1,83 @@
-# HermoTracker Backend
+# Aninga Backend
 
-Backend API for **HermoTracker**, a personal anime and manga tracking platform built with **Spring Boot**.
+**Aninga** is a backend API for a personal anime and manga tracking platform built with **Spring Boot**.
 
-The goal of this project is to provide a clean, maintainable and scalable REST API that allows users to manage their anime/manga lists, track their progress, rate entries and, in future iterations, receive recommendations using data from the external **Jikan API**.
+The project aims to provide a clean, maintainable and scalable REST API that allows users to manage their anime and manga lists, track their progress, rate entries and, in future iterations, receive personalized recommendations using data from the external **Jikan API**.
+
+> This project is currently under active development and is being built as a personal backend-focused portfolio project.
+
+---
+
+## Overview
+
+Aninga is designed as more than a basic CRUD application. The main goal is to build a realistic backend project using Java and Spring Boot while applying good development practices such as modular structure, DTO-based responses, authentication, external API integration, testing and documentation.
+
+The application will allow users to:
+
+* Create an account and log in.
+* Manage their anime and manga tracking lists.
+* Store progress, ratings, favorites and personal notes.
+* Search anime and manga using the Jikan API.
+* Receive recommendations based on their preferences and completed entries.
 
 ---
 
 ## Current Status
 
-This project is currently in an early development stage.
+The project is currently in an early development stage.
 
-Implemented so far:
+### Implemented
 
-- Initial Spring Boot backend structure
-- User domain model
-- User registration
-- User login
-- Password encryption with BCrypt
-- Basic Spring Security configuration
-- Separation between authentication and user modules
-- DTO-based API responses
-- Centralized exception handling
-- PostgreSQL-compatible persistence with Spring Data JPA
+* Initial Spring Boot backend structure.
+* User domain model.
+* User registration.
+* User login.
+* Password encryption with BCrypt.
+* Basic Spring Security configuration.
+* Separation between authentication and user modules.
+* DTO-based API responses.
+* Centralized exception handling.
+* PostgreSQL-compatible persistence with Spring Data JPA.
 
-Planned next steps:
+### In Progress / Planned
 
-- JWT access token authentication
-- Refresh token flow
-- Authenticated `/me` endpoint
-- Anime and manga tracking model
-- Integration with Jikan API
-- Unit and integration tests
-- OpenAPI/Swagger documentation
-- Docker Compose setup
-- GitHub Actions CI workflow
-
----
-
-## Project Goals
-
-HermoTracker is intended to be more than a simple CRUD project. The main goals are:
-
-- Build a real-world backend using Java and Spring Boot.
-- Practice clean backend architecture and separation of responsibilities.
-- Implement authentication and authorization properly.
-- Consume an external API and adapt its data to an internal domain model.
-- Design a tracking system for anime and manga lists.
-- Add tests and documentation as part of the development workflow.
-- Use Git branches and commits in a professional way.
+* JWT access token authentication.
+* Refresh token flow.
+* Authenticated `/me` endpoint.
+* Anime and manga tracking model.
+* Integration with the Jikan API.
+* Unit and integration tests.
+* OpenAPI/Swagger documentation.
+* Docker Compose setup.
+* GitHub Actions CI workflow.
 
 ---
 
 ## Tech Stack
 
-| Area | Technology |
-|---|---|
-| Language | Java 17+ |
-| Framework | Spring Boot 3.x |
-| Persistence | Spring Data JPA |
-| Database | PostgreSQL |
-| Security | Spring Security |
-| Password Hashing | BCrypt |
-| Build Tool | Maven |
-| External API | Jikan API v4 |
-| Testing | JUnit 5, Mockito, Spring Boot Test |
-| Documentation | OpenAPI/Swagger planned |
+| Area             | Technology                         |
+| ---------------- | ---------------------------------- |
+| Language         | Java 17+                           |
+| Framework        | Spring Boot 3.x                    |
+| Persistence      | Spring Data JPA                    |
+| Database         | PostgreSQL                         |
+| Security         | Spring Security                    |
+| Password Hashing | BCrypt                             |
+| Build Tool       | Maven                              |
+| External API     | Jikan API v4                       |
+| Testing          | JUnit 5, Mockito, Spring Boot Test |
+| Documentation    | OpenAPI / Swagger planned          |
 
 ---
 
 ## Architecture
 
-The project follows a modular structure organized by domain/feature instead of grouping everything only by technical layer.
+The project follows a modular structure organized by domain and feature instead of grouping everything only by technical layer.
 
 Current structure:
 
 ```text
-src/main/java/com/hermo/hermotracker_backend
+src/main/java/com/aninga/backend
 ├── auth
 │   ├── controller
 │   ├── dto
@@ -96,33 +98,7 @@ src/main/java/com/hermo/hermotracker_backend
 └── config
 ```
 
-This structure keeps each feature isolated while still preserving a clear separation between controllers, services, repositories, DTOs and models.
-
-### Layer Responsibilities
-
-#### Controllers
-
-Expose REST endpoints and handle HTTP requests/responses.
-
-#### Services
-
-Contain business logic, validations and coordination between repositories, mappers and external clients.
-
-#### Repositories
-
-Provide database access through Spring Data JPA.
-
-#### DTOs
-
-Avoid exposing internal JPA entities directly through the API.
-
-#### Mappers
-
-Convert domain entities into API response DTOs.
-
-#### Common
-
-Contains shared exceptions, error responses and cross-cutting utilities.
+This structure keeps each feature isolated while preserving a clear separation between controllers, services, repositories, DTOs and models.
 
 ---
 
@@ -130,7 +106,7 @@ Contains shared exceptions, error responses and cross-cutting utilities.
 
 ### Authentication
 
-#### Register user
+#### Register User
 
 ```http
 POST /api/auth/register
@@ -140,7 +116,7 @@ Request body:
 
 ```json
 {
-  "username": "HermoUser",
+  "username": "AningaUser",
   "email": "user@example.com",
   "password": "password123"
 }
@@ -151,13 +127,13 @@ Example response:
 ```json
 {
   "id": "d92daf9f-c7a2-4cc5-89f8-fa5f8d020bb4",
-  "username": "HermoUser",
+  "username": "AningaUser",
   "email": "user@example.com",
   "role": "USER"
 }
 ```
 
-#### Login user
+#### Login User
 
 ```http
 POST /api/auth/login
@@ -167,7 +143,7 @@ Request body:
 
 ```json
 {
-  "username": "HermoUser",
+  "username": "AningaUser",
   "password": "password123"
 }
 ```
@@ -177,7 +153,7 @@ Example response:
 ```json
 {
   "id": "d92daf9f-c7a2-4cc5-89f8-fa5f8d020bb4",
-  "username": "HermoUser",
+  "username": "AningaUser",
   "email": "user@example.com",
   "role": "USER"
 }
@@ -189,11 +165,9 @@ Example response:
 
 ## Domain Model
 
-### Current Model
+### Current User Model
 
-The current implemented domain is focused on users and authentication.
-
-Main user fields:
+The currently implemented domain is focused on users and authentication.
 
 ```text
 User
@@ -210,11 +184,13 @@ User
 - updatedAt
 ```
 
-The password is stored encrypted using BCrypt.
+Passwords are securely stored using BCrypt hashing.
 
-### Planned Domain Model
+---
 
-Future versions will introduce a common media model for both anime and manga:
+### Planned Media Model
+
+Future versions will introduce a common media model for both anime and manga.
 
 ```text
 Media
@@ -229,7 +205,13 @@ Media
 - chapters
 ```
 
-User tracking will be handled through an intermediate entity:
+The `malId` field will reference the external MyAnimeList identifier obtained through the Jikan API.
+
+---
+
+### Planned User Tracking Model
+
+User tracking will be handled through an intermediate entity instead of a simple many-to-many relationship.
 
 ```text
 UserMediaEntry
@@ -245,7 +227,7 @@ UserMediaEntry
 - completedAt
 ```
 
-This avoids using a simple many-to-many relationship and allows storing user-specific metadata such as progress, status, rating and personal notes.
+This design allows each user to store personal tracking data such as progress, status, rating, favorites and notes for each anime or manga entry.
 
 ---
 
@@ -253,36 +235,36 @@ This avoids using a simple many-to-many relationship and allows storing user-spe
 
 ### Authentication
 
-- JWT access token generation
-- Refresh token persistence
-- Logout and token revocation
-- Authenticated user endpoint: `/api/users/me`
+* JWT access token generation.
+* Refresh token persistence.
+* Logout and token revocation.
+* Authenticated user endpoint: `/api/users/me`.
 
-### Anime/Manga Tracking
+### Anime and Manga Tracking
 
-- Search anime and manga through Jikan API
-- Add anime/manga to personal list
-- Update tracking status
-- Update progress
-- Rate anime/manga
-- Mark entries as favorite
-- Remove entries from list
+* Search anime and manga through the Jikan API.
+* Add anime or manga to a personal list.
+* Update tracking status.
+* Update progress.
+* Rate anime or manga.
+* Mark entries as favorites.
+* Remove entries from the user list.
 
 ### Recommendations
 
-- Basic recommendations based on user ratings
-- Recommendations based on genres and completed entries
-- Explanation of why an item is recommended
+* Basic recommendations based on user ratings.
+* Recommendations based on genres and completed entries.
+* Explanation of why an item is recommended.
 
 ### Quality and Tooling
 
-- Unit tests for services
-- Repository tests
-- Controller tests with MockMvc
-- Integration tests for complete flows
-- OpenAPI/Swagger documentation
-- Docker Compose for backend + database
-- GitHub Actions for automated testing
+* Unit tests for services.
+* Repository tests.
+* Controller tests with MockMvc.
+* Integration tests for complete user flows.
+* OpenAPI/Swagger documentation.
+* Docker Compose for backend and database.
+* GitHub Actions for automated testing.
 
 ---
 
@@ -290,10 +272,10 @@ This avoids using a simple many-to-many relationship and allows storing user-spe
 
 Before running the project, make sure you have:
 
-- Java 17 or higher
-- Maven 3.x
-- PostgreSQL database
-- Git
+* Java 17 or higher.
+* Maven 3.x.
+* PostgreSQL.
+* Git.
 
 ---
 
@@ -301,10 +283,10 @@ Before running the project, make sure you have:
 
 Database connection values should be configured in `application.properties` or `application.yml`.
 
-Example:
+Example configuration:
 
 ```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/hermotracker
+spring.datasource.url=jdbc:postgresql://localhost:5432/aninga
 spring.datasource.username=postgres
 spring.datasource.password=your_password
 
@@ -324,8 +306,8 @@ For a more production-like setup, database migrations with Flyway or Liquibase s
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/hermotracker-backend.git
-cd hermotracker-backend
+git clone https://github.com/your-username/aninga-backend.git
+cd aninga-backend
 ```
 
 Run the project:
@@ -340,10 +322,10 @@ Or build it first:
 mvn clean install
 ```
 
-Then run:
+Then run the generated JAR file:
 
 ```bash
-java -jar target/hermotracker-backend-0.0.1-SNAPSHOT.jar
+java -jar target/aninga-backend-0.0.1-SNAPSHOT.jar
 ```
 
 ---
@@ -352,7 +334,7 @@ java -jar target/hermotracker-backend-0.0.1-SNAPSHOT.jar
 
 Tests are planned as part of the project development.
 
-The intended testing strategy is:
+The intended testing strategy includes:
 
 ```text
 Unit tests
@@ -385,7 +367,7 @@ mvn test
 
 ## Git Workflow
 
-The project will follow a simple branch-based workflow:
+The project follows a simple branch-based workflow:
 
 ```text
 main
@@ -411,7 +393,7 @@ feature/media-tracking
 feature/tests-auth
 ```
 
-Commit style follows a simplified Conventional Commits format:
+Commit messages follow a simplified Conventional Commits format:
 
 ```text
 feat: add initial auth and user modules
@@ -425,17 +407,51 @@ docs: update README
 
 ## External API
 
-HermoTracker will use the **Jikan API v4**, an unofficial MyAnimeList API, to retrieve anime and manga data.
+Aninga will use the **Jikan API v4**, an unofficial MyAnimeList API, to retrieve anime and manga data.
 
 Planned use cases:
 
-- Search anime by title
-- Search manga by title
-- Retrieve anime details
-- Retrieve manga details
-- Store only relevant internal data in the local database
+* Search anime by title.
+* Search manga by title.
+* Retrieve anime details.
+* Retrieve manga details.
+* Store only the required internal data for tracking and recommendations.
 
-The backend will avoid duplicating the full external API response and will only persist the data required for user tracking and recommendations.
+The backend will avoid duplicating the full external API response and will persist only the data required by the application domain.
+
+---
+
+## Roadmap
+
+### Phase 1 — Authentication and User Management
+
+* User registration.
+* User login.
+* Password encryption.
+* JWT authentication.
+* Authenticated user profile endpoint.
+
+### Phase 2 — Media and Tracking
+
+* Media entity.
+* Anime/manga search through Jikan.
+* User media list.
+* Tracking status and progress.
+* Ratings, favorites and notes.
+
+### Phase 3 — Quality and Tooling
+
+* Unit tests.
+* Integration tests.
+* Swagger documentation.
+* Docker Compose setup.
+* CI workflow with GitHub Actions.
+
+### Phase 4 — Recommendations
+
+* Genre-based recommendations.
+* Rating-based recommendations.
+* Simple explanation for recommended entries.
 
 ---
 
