@@ -35,7 +35,7 @@ public class TrackingService {
      */
     public TrackingEntryResponse addToMyList(String username, CreateTrackingEntryRequest request){
         User user = userService.findUserByUsernameOrThrow(username);
-        Media media = mediaService.findOrCreateMedia(request.getMedia());
+        Media media = mediaService.findOrCreateMedia(request.getMalId(), request.getMediaType());
         if(userMediaEntryRepository.findByUserAndMedia(user,media).isPresent()){
             throw new DuplicatedTrackingEntryException("You already track this media");
         }

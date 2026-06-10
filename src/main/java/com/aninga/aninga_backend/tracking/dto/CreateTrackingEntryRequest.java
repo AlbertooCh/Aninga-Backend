@@ -1,24 +1,20 @@
 package com.aninga.aninga_backend.tracking.dto;
 
-import com.aninga.aninga_backend.media.dto.MediaSnapshotRequest;
-import com.aninga.aninga_backend.media.model.Genre;
-import com.aninga.aninga_backend.media.model.MediaStatus;
 import com.aninga.aninga_backend.media.model.MediaType;
-import com.aninga.aninga_backend.media.model.Season;
 import com.aninga.aninga_backend.tracking.model.TrackingStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-
-import java.util.List;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
 @AllArgsConstructor
 public class CreateTrackingEntryRequest {
-    private MediaSnapshotRequest media;
+    private int malId;
+    private MediaType mediaType;
     private TrackingStatus trackingStatus;
-    private int progress;
+    private int progress = 0;
     private Float userScore;
-    private boolean favorite;
+    private boolean favorite = false;
     private String notes;
-
 }

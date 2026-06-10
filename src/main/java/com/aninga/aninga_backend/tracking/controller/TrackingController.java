@@ -14,38 +14,45 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/tracking")
+@RequestMapping("/api/tracking")
 @AllArgsConstructor
 public class TrackingController {
+
     private final TrackingService trackingService;
 
-    @PostMapping("/")
-    public ResponseEntity<TrackingEntryResponse> addTracking(@AuthenticationPrincipal Jwt jwt,
-                                                             @RequestBody CreateTrackingEntryRequest createTrackingEntryRequest) {
+    @PostMapping
+    public ResponseEntity<TrackingEntryResponse> addTracking(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestBody CreateTrackingEntryRequest createTrackingEntryRequest
+    ) {
         String username = jwt.getSubject();
         TrackingEntryResponse trackingEntryResponse = trackingService.addToMyList(username, createTrackingEntryRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(trackingEntryResponse);
     }
 
     @GetMapping("/me")
-    public ResponseEntity<List<TrackingEntryResponse>> myTracking(@AuthenticationPrincipal Jwt jwt){
+    public ResponseEntity<List<TrackingEntryResponse>> myTracking(@AuthenticationPrincipal Jwt jwt) {
         String username = jwt.getSubject();
         return ResponseEntity.ok(trackingService.getMyList(username));
     }
 
     @PatchMapping("/{entryId}")
-    public ResponseEntity<TrackingEntryResponse> updateTracking(@AuthenticationPrincipal Jwt jwt,
-                                                                @PathVariable Long entryId,
-                                                                @RequestBody UpdateTrackingEntryRequest updateTrackingEntryRequest) {
+    public ResponseEntity<TrackingEntryResponse> updateTracking(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long entryId,
+            @RequestBody UpdateTrackingEntryRequest updateTrackingEntryRequest
+    ) {
         String username = jwt.getSubject();
         return ResponseEntity.ok(trackingService.updateEntry(username, entryId, updateTrackingEntryRequest));
     }
 
-    @DeleteMapping("({entryId}")
-    public ResponseEntity<Void> deleteTracking(@AuthenticationPrincipal Jwt jwt,@PathVariable Long entryId) {
+    @DeleteMapping("/{entryId}")
+    public ResponseEntity<Void> deleteTracking(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long entryId
+    ) {
         String username = jwt.getSubject();
         trackingService.deleteEntry(username, entryId);
         return ResponseEntity.noContent().build();
     }
-
 }
