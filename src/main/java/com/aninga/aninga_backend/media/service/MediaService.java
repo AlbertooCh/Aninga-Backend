@@ -7,6 +7,7 @@ import com.aninga.aninga_backend.media.model.MediaStatus;
 import com.aninga.aninga_backend.media.model.Season;
 import com.aninga.aninga_backend.media.repository.GenreRepository;
 import com.aninga.aninga_backend.media.repository.MediaRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -63,5 +64,14 @@ public class MediaService {
         }
 
         return resolvedGenres;
+    }
+
+    public List<Media> getAllMedia() {
+        return mediaRepository.findAll();
+    }
+
+    public Media getMediaById(int id) {
+        return mediaRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Media not found"));
     }
 }
